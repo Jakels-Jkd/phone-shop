@@ -1,6 +1,27 @@
 <script setup>
+import { ref } from 'vue';
 
-const orders = JSON.parse( localStorage.getItem( "order"))
+// Try to load orders from localStorage, otherwise use default example
+const orders = ref(
+  JSON.parse(localStorage.getItem("order")) || [
+    {
+      product: {
+        image: 'public/images/anh-nhat-5tYI4uvnoJk-unsplash.jpg',
+        name: 'sample product',
+        price: 129000
+      },
+      quantity: 2,
+    },
+        {
+      product: {
+        image: 'public/images/anh-nhat-5tYI4uvnoJk-unsplash.jpg',
+        name: 'sample product',
+        price: 129000
+      },
+      quantity: 2,
+    }
+  ]
+);
 
 </script>
 
@@ -37,4 +58,4 @@ const orders = JSON.parse( localStorage.getItem( "order"))
         </v-row>
    </v-container>
   
-</template>3
+</template>
